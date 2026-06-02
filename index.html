@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Tareas</title>
+    <style>
+        body{
+            /*Cambia el color del fondo de la pagina*/
+            background-color: black;
+        }
+        .todo-card{
+            background-color: aqua;
+            /*width -> Sirve para indicar el ancho del recuadro de la card*/
+            width: 600px;
+            /*padding -> Sirve para agregar espacio interno del recuadro de la card*/
+            padding: 30px;
+            /*margin -> Se asigna un margen automatico*/
+            margin: auto;
+            /*border-radius -> Sirve para redondear las esquinas del recuadro*/
+            border-radius: 20px;
+            /*Agrego sombreado a la card*/
+            box-shadow: 2px 15px 15px 15px blue;
+        }
+        .todo-card h1{
+            /*Se centra el titulo de la card*/
+            text-align: center;
+        }
+        input{
+            /*padding -> Sirve para agregar espacio interno del recuadro del input*/
+            padding: 8px;
+            /*width -> Sirve para indicar el ancho del recuadro del input*/
+            width: 80%;
+        }
+        li{
+            /*Color de fondo de cada una de las tareas*/
+            background-color: cadetblue ;
+            /*Agrega espacio hacia arriba de cada tarea*/
+            margin-top: 20px;
+            /*padding -> Sirve para colocar espacio interno*/
+            padding: 10px;
+            /*border-radius -> Sirve para redondear las esquinas*/
+            border-radius: 10px;
+            /*list-style: none -> Quita los puntos por default de los elementos de la lista*/
+            list-style: none;
+        }
+        li button{
+            /*Se agrega espacio entre el texto y el*/
+            margin-left: 15px;
+        }
+        button{
+            /*Modifica color de fondo del boton*/
+            background-color: rgb(7, 175, 175);
+            /*Modifica el color del texto*/
+            color: white;
+            /*Elimina el borde del boton*/
+            border: none;
+            /*Coloca espacio interno*/
+            padding: 10px;
+            /*Redondea el borde del boton*/
+            border-radius: 10px;
+            /*Permite que el puntero cambie cuando se posicione sobre el boton*/
+            cursor: pointer;
+        }
+        button:hover{
+            background-color: rgb(22, 228, 159);
+        }
+    </style>
+</head>
+<body>
+    <div class="todo-card">
+        <h1>Mi lista de tareas pendientes 📝</h1>
+        <!--
+        input type="text" : permite escribir texto
+        placeholder="" : Es el texto que se mostrará dentro del recuadro de texto"
+        -->
+        <input type="text" id="inputTarea" placeholder="Escribe una tarea">
+        <button id="agregarBtn">Agregar</button>
+        <ul id="listaTareas"></ul>
+    </div>
+
+    <script>
+        const inputTarea = document.getElementById("inputTarea");
+        const agregarBtn = document.getElementById("agregarBtn");
+        const listaTareas = document.getElementById("listaTareas");
+
+        agregarBtn.addEventListener("click", function(){
+            //nuevaTarea se crea un nuevo elemento
+            //value -> obtiene lo que escribió el usuario
+            const nuevaTarea = inputTarea.value;
+            //Se crea una lista
+            //createElement() -> Crea elementos html desde JavaScript
+            const li = document.createElement("li");
+
+            //Se crea un boton
+            const botonEliminar = document.createElement("button");
+            //Se coloca "eliminar" al boton
+            botonEliminar.innerHTML = "Eliminar";
+
+            //Se le agrega la interactividad para eliminar cada tarea
+            botonEliminar.addEventListener("click", function(event){
+                //Evita que al darle click en eliminar se tache la tarea
+                event.stopPropagation();
+                //remove -> Elimina elementos
+                li.remove();
+            });
+
+            li.innerHTML = nuevaTarea;
+
+            //Se agrega una funciona para cambiar el estilo de la tarea al realizar alguna acción (click)
+            li.addEventListener("click", function(){
+                //textDecoration = "line-through" -> Permite que al darle click se taché la tarea
+                li.style.textDecoration = "line-through";
+                //Cuando se le da clic cambiara de color a gris
+                li.style.color = "gray";
+            });
+
+            //Se agrega el nuevo boton en cada una de las tareas
+            li.appendChild(botonEliminar);
+            //appendChild -> Agrega cada uno de elementos a la pagina
+            listaTareas.appendChild(li);
+            //value="" -> Permite que al dar el agregar el recuadro se limpie
+            inputTarea.value="";
+        })
+    </script>
+    
+</body>
+</html>
